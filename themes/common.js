@@ -1463,9 +1463,8 @@ async function run_classic_plugin_via_id(plugin_elem_id) {
     for (key in plugin_init_info_lib) {
         if (plugin_init_info_lib[key].elem_id == plugin_elem_id) {
             // 获取按钮名称
-            let current_btn_name = await get_data_from_gradio_component(plugin_elem_id);
-            // 执行
-            call_plugin_via_name(current_btn_name);
+            // Use the stable plugin key, not its translated display label.
+            call_plugin_via_name(key);
             return;
         }
     }

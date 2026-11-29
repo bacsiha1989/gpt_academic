@@ -2,80 +2,80 @@ class WelcomeMessage {
     constructor() {
         this.static_welcome_message = [
             {
-                title: "环境配置教程",
-                content: "配置模型和插件，释放大语言模型的学术应用潜力。",
+                title: "Hướng dẫn cấu hình",
+                content: "Thiết lập mô hình và tiện ích để bắt đầu làm việc học thuật.",
                 svg: "file=themes/svg/conf.svg",
                 url: "https://github.com/binary-husky/gpt_academic/wiki/%E9%A1%B9%E7%9B%AE%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E",
             },
             {
-                title: "Arxiv论文翻译",
-                content: "无缝切换学术阅读语言，最优英文转中文的学术论文阅读体验。",
+                title: "Dịch bài báo arXiv",
+                content: "Hỗ trợ xử lý và dịch bài báo arXiv; kiểm tra ngôn ngữ đầu ra của từng tiện ích.",
                 svg: "file=themes/svg/arxiv.svg",
                 url: "https://www.bilibili.com/video/BV1dz4y1v77A/",
             },
             {
-                title: "多模态模型",
-                content: "试试将截屏直接粘贴到输入框中，随后使用多模态模型提问。",
+                title: "Mô hình đa phương thức",
+                content: "试试将截屏直接粘贴到输入框中，随后使用Mô hình đa phương thức提问。",
                 svg: "file=themes/svg/mm.svg",
                 url: "https://github.com/binary-husky/gpt_academic",
             },
             {
-                title: "文档与源码批处理",
-                content: "您可以将任意文件拖入「此处」，随后调用对应插件功能。",
+                title: "Xử lý tài liệu và mã nguồn",
+                content: "Tải tệp lên rồi chọn tiện ích phù hợp để xử lý.",
                 svg: "file=themes/svg/doc.svg",
                 url: "https://github.com/binary-husky/gpt_academic",
             },
             {
-                title: "图表与脑图绘制",
-                content: "试试输入一段语料，然后点击「总结绘制脑图」。",
+                title: "Tạo biểu đồ và sơ đồ",
+                content: "Nhập nội dung rồi chọn Tóm tắt và vẽ sơ đồ.",
                 svg: "file=themes/svg/brain.svg",
                 url: "https://www.bilibili.com/video/BV18c41147H9/",
             },
             {
-                title: "虚空终端",
-                content: "点击右侧插件区的「虚空终端」插件，然后直接输入您的想法。",
+                title: "Trợ lý điều phối tiện ích",
+                content: "点击右侧插件区的「Trợ lý điều phối tiện ích」插件，然后直接输入您的想法。",
                 svg: "file=themes/svg/vt.svg",
                 url: "https://github.com/binary-husky/gpt_academic",
             },
             {
-                title: "DALLE图像生成",
-                content: "接入DALLE生成插画或者项目Logo，辅助头脑风暴并激发灵感。",
+                title: "Tạo hình ảnh với DALL·E",
+                content: "Kết nối DALL·E để tạo hình minh họa hoặc ý tưởng thiết kế.",
                 svg: "file=themes/svg/img.svg",
                 url: "https://github.com/binary-husky/gpt_academic",
             },
             {
-                title: "TTS语音克隆",
-                content: "借助SoVits，以您喜爱的角色的声音回答问题。",
+                title: "Tổng hợp giọng nói",
+                content: "Sử dụng SoVits để tổng hợp giọng nói khi đã cấu hình.",
                 svg: "file=themes/svg/tts.svg",
                 url: "https://www.bilibili.com/video/BV1Rp421S7tF/",
             },
             {
-                title: "实时语音对话",
-                content: "配置实时语音对话功能，无须任何激活词，我将一直倾听。",
+                title: "Trò chuyện bằng giọng nói",
+                content: "配置Trò chuyện bằng giọng nói功能，无须任何激活词，我将一直倾听。",
                 svg: "file=themes/svg/default.svg",
                 url: "https://github.com/binary-husky/gpt_academic/blob/master/docs/use_audio.md",
             },
             {
-                title: "Latex全文润色",
-                content: "上传需要润色的latex论文，让大语言模型帮您改论文。",
+                title: "Biên tập tài liệu LaTeX",
+                content: "Tải bài viết LaTeX lên để hỗ trợ biên tập.",
                 svg: "file=themes/svg/polish.svg",
                 url: "https://github.com/binary-husky/gpt_academic",
             },
             {
-                title: "常见问题与指南",
-                content: "查看项目Wiki文档，解决常见疑问。",
+                title: "Câu hỏi thường gặp",
+                content: "Xem tài liệu Wiki của dự án gốc để tìm hướng dẫn.",
                 svg: "file=themes/svg/check.svg",
                 url: "https://github.com/binary-husky/gpt_academic/wiki",
             },
             {
-                title: "接入更多新模型",
-                content: "模型迭代日新月异，一起动手接入更多新的在线或本地大模型吧。",
+                title: "Kết nối thêm mô hình",
+                content: "Tìm hiểu cách cấu hình mô hình trực tuyến hoặc mô hình chạy cục bộ.",
                 svg: "file=themes/svg/box.svg",
                 url: "https://github.com/binary-husky/gpt_academic/blob/master/request_llms/README.md",
             },
             {
-                title: "联动VLLM等服务",
-                content: "借助VLLM和OneApi等第三方服务高效地部署和运行大模型。",
+                title: "Kết nối dịch vụ vLLM",
+                content: "Có thể cấu hình vLLM hoặc OneAPI làm nguồn mô hình.",
                 svg: "file=themes/svg/location.svg",
                 url: "https://github.com/binary-husky/gpt_academic/wiki/如何更便捷地接入one-api",
             },
@@ -86,7 +86,7 @@ class WelcomeMessage {
         this.static_welcome_message_previous = [];
         this.reflesh_time_interval = 15 * 1000;
         this.update_time_interval = 2 * 1000;
-        this.major_title = "欢迎使用GPT-Academic";
+        this.major_title = "Chào mừng đến với MD Academic";
 
         const reflesh_render_status = () => {
             for (let index = 0; index < this.card_array.length; index++) {

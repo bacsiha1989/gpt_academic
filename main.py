@@ -71,6 +71,13 @@ def main():
     from crazy_functional import get_crazy_functions, get_multiplex_button_functions
     DEFAULT_FN_GROUPS = get_conf('DEFAULT_FN_GROUPS')
     plugins = get_crazy_functions()
+    vi_plugin_names = {
+        "虚空终端": "Điều phối tiện ích", "解析整个Python项目": "Phân tích dự án Python",
+        "Arxiv论文翻译": "Dịch bài báo arXiv", "翻译README或MD": "Dịch README hoặc Markdown",
+        "保存当前的对话": "Lưu cuộc trò chuyện", "查互联网后回答": "Tìm trên mạng và trả lời",
+        "PDF论文翻译": "Dịch bài báo PDF", "询问多个GPT模型": "Hỏi nhiều mô hình AI",
+    }
+
     all_plugin_groups = list(set([g for _, plugin in plugins.items() for g in plugin['Group'].split('|')]))
     match_group = lambda tags, groups: any([g in groups for g in tags.split('|')])
 
@@ -153,7 +160,7 @@ def main():
                             variant = plugins[k]["Color"] if "Color" in plugin else "secondary"
                             info = plugins[k].get("Info", k)
                             btn_elem_id = f"plugin_btn_{index}"
-                            plugin['Button'] = plugins[k]['Button'] = gr.Button(k, variant=variant,
+                            plugin['Button'] = plugins[k]['Button'] = gr.Button(vi_plugin_names.get(k, k), variant=variant,
                                 visible=visible, info_str=f'函数插件区: {info}', elem_id=btn_elem_id).style(size="sm")
                             plugin['ButtonElemId'] = btn_elem_id
                     with gr.Row():
@@ -241,8 +248,8 @@ def main():
             click_handle = btn.click(fn=ArgsGeneralWrapper(predict), inputs=[*input_combo, gr.State(True), gr.State(btn.value)], outputs=output_combo)
             cancel_handles.append(click_handle)
         # 文件上传区，接收文件后与chatbot的互动
-        file_upload.upload(on_file_uploaded, [file_upload, chatbot, txt, txt2, checkboxes, cookies], [chatbot, txt, txt2, cookies]).then(None, None, None,   _js=r"()=>{toast_push('上传完毕 ...'); cancel_loading_status();}")
-        file_upload_2.upload(on_file_uploaded, [file_upload_2, chatbot, txt, txt2, checkboxes, cookies], [chatbot, txt, txt2, cookies]).then(None, None, None, _js=r"()=>{toast_push('上传完毕 ...'); cancel_loading_status();}")
+        file_upload.upload(on_file_uploaded, [file_upload, chatbot, txt, txt2, checkboxes, cookies], [chatbot, txt, txt2, cookies]).then(None, None, None,   _js=r"()=>{toast_push('Đã tải tệp lên ...'); cancel_loading_status();}")
+        file_upload_2.upload(on_file_uploaded, [file_upload_2, chatbot, txt, txt2, checkboxes, cookies], [chatbot, txt, txt2, cookies]).then(None, None, None, _js=r"()=>{toast_push('Đã tải tệp lên ...'); cancel_loading_status();}")
         # 函数插件-固定按钮区
         for k in plugins:
             register_advanced_plugin_init_arr += f"""register_plugin_init("{k}","{encode_plugin_info(k, plugins[k])}");"""
