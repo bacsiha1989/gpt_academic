@@ -1,17 +1,12 @@
 import os; os.environ['no_proxy'] = '*' # 避免代理网络产生意外污染
 
-help_menu_description = \
-"""Github源代码开源和更新[地址🚀](https://github.com/binary-husky/gpt_academic),
-感谢热情的[开发者们❤️](https://github.com/binary-husky/gpt_academic/graphs/contributors).
-</br></br>常见问题请查阅[项目Wiki](https://github.com/binary-husky/gpt_academic/wiki),
-如遇到Bug请前往[Bug反馈](https://github.com/binary-husky/gpt_academic/issues).
-</br></br>普通对话使用说明: 1. 输入问题; 2. 点击提交
-</br></br>基础功能区使用说明: 1. 输入文本; 2. 点击任意基础功能区按钮
-</br></br>函数插件区使用说明: 1. 输入路径/问题, 或者上传文件; 2. 点击任意函数插件区按钮
-</br></br>虚空终端使用说明: 点击虚空终端, 然后根据提示输入指令, 再次点击虚空终端
-</br></br>如何保存对话: 点击保存当前的对话按钮
-</br></br>如何语音对话: 请阅读Wiki
-</br></br>如何临时更换API_KEY: 在输入区输入临时API_KEY后提交（网页刷新后失效）"""
+help_menu_description = """**MD Academic** hỗ trợ đọc, viết và xử lý tài liệu học thuật.
+
+- Nhập câu hỏi và chọn **Gửi** để trò chuyện.
+- Tải tài liệu lên, sau đó chọn chức năng phù hợp trong khu vực tiện ích.
+- Kết quả do AI tạo ra cần được đối chiếu với tài liệu gốc; không dùng trực tiếp để quyết định điều trị.
+- Dự án được phát triển dựa trên [GPT Academic](https://github.com/binary-husky/gpt_academic), giấy phép GPL-3.0.
+"""
 
 from loguru import logger
 def enable_log(PATH_LOGGING):
@@ -60,12 +55,17 @@ def main():
     from themes.theme import adjust_theme, advanced_css, theme_declaration, js_code_clear, js_code_show_or_hide
     from themes.theme import js_code_for_toggle_darkmode
     from themes.theme import load_dynamic_theme, to_cookie_str, from_cookie_str, assign_user_uuid
-    title_html = f"<h1 align=\"center\">GPT 学术优化 {get_current_version()}</h1>{theme_declaration}"
+    title_html = f"<h1 align=\"center\">MD Academic {get_current_version()}</h1><p align=\"center\">Được chuyển ngữ và tinh chỉnh để phù hợp với người dùng tại Việt Nam · Dựa trên GPT Academic</p>{theme_declaration}"
 
 
     # 一些普通功能模块
     from core_functional import get_core_functions
     functional = get_core_functions()
+    vi_basic_names = {
+        "学术语料润色": "Biên tập học thuật", "总结绘制脑图": "Tóm tắt và vẽ sơ đồ",
+        "查找语法错误": "Kiểm tra ngữ pháp", "中译英": "Dịch sang tiếng Anh",
+        "学术英中互译": "Dịch sang tiếng Việt", "解释代码": "Giải thích mã nguồn",
+    }
 
     # 高级函数插件
     from crazy_functional import get_crazy_functions, get_multiplex_button_functions
@@ -96,7 +96,7 @@ def main():
     customize_btns = {}
     predefined_btns = {}
     from shared_utils.cookie_manager import make_cookie_cache, make_history_cache
-    with gr.Blocks(title="GPT 学术优化", theme=set_theme, analytics_enabled=False, css=advanced_css) as app_block:
+    with gr.Blocks(title="MD Academic", theme=set_theme, analytics_enabled=False, css=advanced_css) as app_block:
         gr.HTML(title_html)
         secret_css = gr.Textbox(visible=False, elem_id="secret_css")
         register_advanced_plugin_init_arr = ""
@@ -104,31 +104,31 @@ def main():
         cookies, web_cookie_cache = make_cookie_cache() # 定义 后端state（cookies）、前端（web_cookie_cache）两兄弟
         with gr_L1():
             with gr_L2(scale=2, elem_id="gpt-chat"):
-                chatbot = gr.Chatbot(label=f"当前模型：{LLM_MODEL}", elem_id="gpt-chatbot")
+                chatbot = gr.Chatbot(label=f"Mô hình hiện tại: {LLM_MODEL}", elem_id="gpt-chatbot")
                 if LAYOUT == "TOP-DOWN":  chatbot.style(height=CHATBOT_HEIGHT)
                 history, _, _ = make_history_cache() # 定义 后端state（history）、前端（history_cache）、后端setter（history_cache_update）三兄弟
             with gr_L2(scale=1, elem_id="gpt-panel"):
-                with gr.Accordion("输入区", open=True, elem_id="input-panel") as area_input_primary:
+                with gr.Accordion("Nhập nội dung", open=True, elem_id="input-panel") as area_input_primary:
                     with gr.Row():
-                        txt = gr.Textbox(show_label=False, placeholder="Input question here.", elem_id='user_input_main').style(container=False)
+                        txt = gr.Textbox(show_label=False, placeholder="Nhập câu hỏi hoặc nội dung cần xử lý…", elem_id='user_input_main').style(container=False)
                     with gr.Row(elem_id="gpt-submit-row"):
-                        multiplex_submit_btn = gr.Button("提交", elem_id="elem_submit_visible", variant="primary")
+                        multiplex_submit_btn = gr.Button("Gửi", elem_id="elem_submit_visible", variant="primary")
                         multiplex_sel = gr.Dropdown(
                             choices=get_multiplex_button_functions().keys(), value="常规对话",
                             interactive=True, label='', show_label=False,
                             elem_classes='normal_mut_select', elem_id="gpt-submit-dropdown").style(container=False)
-                        submit_btn = gr.Button("提交", elem_id="elem_submit", variant="primary", visible=False)
+                        submit_btn = gr.Button("Gửi", elem_id="elem_submit", variant="primary", visible=False)
                     with gr.Row():
-                        resetBtn = gr.Button("重置", elem_id="elem_reset", variant="secondary"); resetBtn.style(size="sm")
-                        stopBtn = gr.Button("停止", elem_id="elem_stop", variant="secondary"); stopBtn.style(size="sm")
-                        clearBtn = gr.Button("清除", elem_id="elem_clear", variant="secondary", visible=False); clearBtn.style(size="sm")
+                        resetBtn = gr.Button("Đặt lại", elem_id="elem_reset", variant="secondary"); resetBtn.style(size="sm")
+                        stopBtn = gr.Button("Dừng", elem_id="elem_stop", variant="secondary"); stopBtn.style(size="sm")
+                        clearBtn = gr.Button("Xóa", elem_id="elem_clear", variant="secondary", visible=False); clearBtn.style(size="sm")
                     if ENABLE_AUDIO:
                         with gr.Row():
                             audio_mic = gr.Audio(source="microphone", type="numpy", elem_id="elem_audio", streaming=True, show_label=False).style(container=False)
                     with gr.Row():
-                        status = gr.Markdown(f"Tip: 按Enter提交, 按Shift+Enter换行。支持将文件直接粘贴到输入区。", elem_id="state-panel")
+                        status = gr.Markdown(f"Nhấn Enter để gửi, Shift+Enter để xuống dòng. Có thể dán tệp vào ô nhập.", elem_id="state-panel")
 
-                with gr.Accordion("基础功能区", open=True, elem_id="basic-panel") as area_basic_fn:
+                with gr.Accordion("Chức năng cơ bản", open=True, elem_id="basic-panel") as area_basic_fn:
                     with gr.Row():
                         for k in range(NUM_CUSTOM_BASIC_BTN):
                             customize_btn = gr.Button("自定义按钮" + str(k+1), visible=False, variant="secondary", info_str=f'基础功能区: 自定义按钮')
@@ -137,12 +137,12 @@ def main():
                         for k in functional:
                             if ("Visible" in functional[k]) and (not functional[k]["Visible"]): continue
                             variant = functional[k]["Color"] if "Color" in functional[k] else "secondary"
-                            functional[k]["Button"] = gr.Button(k, variant=variant, info_str=f'基础功能区: {k}')
+                            functional[k]["Button"] = gr.Button(vi_basic_names.get(k, k), variant=variant, info_str=f'Chức năng: {vi_basic_names.get(k, k)}')
                             functional[k]["Button"].style(size="sm")
                             predefined_btns.update({k: functional[k]["Button"]})
-                with gr.Accordion("函数插件区", open=True, elem_id="plugin-panel") as area_crazy_fn:
+                with gr.Accordion("Tiện ích học thuật", open=True, elem_id="plugin-panel") as area_crazy_fn:
                     with gr.Row():
-                        gr.Markdown("<small>插件可读取“输入区”文本/路径作为参数（上传文件自动修正路径）</small>")
+                        gr.Markdown("<small>Tiện ích sử dụng nội dung hoặc đường dẫn trong ô nhập. Khi tải tệp lên, đường dẫn được cập nhật tự động.</small>")
                     with gr.Row(elem_id="input-plugin-group"):
                         plugin_group_sel = gr.Dropdown(choices=all_plugin_groups, label='', show_label=False, value=DEFAULT_FN_GROUPS,
                                                       multiselect=True, interactive=True, elem_classes='normal_mut_select').style(container=False)
@@ -157,7 +157,7 @@ def main():
                                 visible=visible, info_str=f'函数插件区: {info}', elem_id=btn_elem_id).style(size="sm")
                             plugin['ButtonElemId'] = btn_elem_id
                     with gr.Row():
-                        with gr.Accordion("更多函数插件", open=True):
+                        with gr.Accordion("Thêm tiện ích", open=True):
                             dropdown_fn_list = []
                             for k, plugin in plugins.items():
                                 if not match_group(plugin['Group'], DEFAULT_FN_GROUPS): continue
@@ -166,13 +166,13 @@ def main():
                             with gr.Row():
                                 dropdown = gr.Dropdown(dropdown_fn_list, value=r"点击这里输入「关键词」搜索插件", label="", show_label=False).style(container=False)
                             with gr.Row():
-                                plugin_advanced_arg = gr.Textbox(show_label=True, label="高级参数输入区", visible=False, elem_id="advance_arg_input_legacy",
-                                                                 placeholder="这里是特殊函数插件的高级参数输入区").style(container=False)
+                                plugin_advanced_arg = gr.Textbox(show_label=True, label="Tham số nâng cao", visible=False, elem_id="advance_arg_input_legacy",
+                                                                 placeholder="Nhập tham số nâng cao cho tiện ích").style(container=False)
                             with gr.Row():
                                 switchy_bt = gr.Button(r"请先从插件列表中选择", variant="secondary", elem_id="elem_switchy_bt").style(size="sm")
                     with gr.Row():
-                        with gr.Accordion("点击展开“文件下载区”。", open=False) as area_file_up:
-                            file_upload = gr.Files(label="任何文件, 推荐上传压缩文件(zip, tar)", file_count="multiple", elem_id="elem_upload")
+                        with gr.Accordion("Tải tệp lên", open=False) as area_file_up:
+                            file_upload = gr.Files(label="Chọn tệp (có thể dùng ZIP hoặc TAR)", file_count="multiple", elem_id="elem_upload")
 
 
         # 左上角工具栏定义
@@ -261,7 +261,7 @@ def main():
 
         # 模型切换时的回调
         def on_md_dropdown_changed(k):
-            return {chatbot: gr.update(label="当前模型："+k)}
+            return {chatbot: gr.update(label="Mô hình hiện tại: "+k)}
         md_dropdown.select(on_md_dropdown_changed, [md_dropdown], [chatbot])
 
         # 主题修改
@@ -342,7 +342,7 @@ def main():
         def open_browser(): time.sleep(2); webbrowser.open_new_tab(f"http://localhost:{PORT}")
         def warm_up_mods(): time.sleep(6); warm_up_modules()
 
-        threading.Thread(target=auto_updates, name="self-upgrade", daemon=True).start() # 查看自动更新
+        # MD Academic: giữ các thay đổi cục bộ, không tự động cập nhật mã nguồn.
         threading.Thread(target=warm_up_mods, name="warm-up",      daemon=True).start() # 预热tiktoken模块
         if get_conf('AUTO_OPEN_BROWSER'):
             threading.Thread(target=open_browser, name="open-browser", daemon=True).start() # 打开浏览器页面

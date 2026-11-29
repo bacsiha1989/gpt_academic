@@ -8,7 +8,7 @@ from toolbox import build_gpt_academic_masked_string_langbased
 from textwrap import dedent
 
 def get_core_functions():
-    return {
+    functions = {
 
         "学术语料润色": {
             # [1*] 前缀字符串，会被加在你的输入之前。例如，用来描述你的要求，例如翻译、解释代码、润色等等。
@@ -145,6 +145,23 @@ def get_core_functions():
             "Suffix":   r"",
         }
     }
+
+
+    # Keep upstream identifiers stable for callbacks and saved settings, while
+    # adapting the actual instructions to Vietnamese academic workflows.
+    instructions = {
+        "学术语料润色": "Biên tập đoạn văn học thuật sau theo ngôn ngữ gốc. Giữ nguyên ý nghĩa, số liệu và trích dẫn; sau đó giải thích các chỉnh sửa bằng tiếng Việt.\n\n",
+        "总结绘制脑图": "Tóm tắt nội dung sau bằng tiếng Việt và trình bày quan hệ chính dưới dạng sơ đồ Mermaid flowchart. Không thêm dữ kiện không có trong văn bản.\n\n",
+        "查找语法错误": "Kiểm tra chính tả và ngữ pháp của văn bản sau theo ngôn ngữ gốc. Giải thích lỗi bằng tiếng Việt, rồi đưa ra bản đã sửa; giữ nguyên ý nghĩa và trích dẫn.\n\n",
+        "中译英": "Dịch văn bản sau sang tiếng Anh học thuật tự nhiên, chính xác; giữ nguyên số liệu, thuật ngữ và trích dẫn.\n\n",
+        "学术英中互译": "Dịch văn bản học thuật sau sang tiếng Việt tự nhiên, chính xác. Giữ nguyên số liệu và trích dẫn, giữ thuật ngữ gốc trong ngoặc khi cần.\n\n",
+        "英译中": "Dịch nội dung sau sang tiếng Việt chính xác, tự nhiên:\n\n",
+        "解释代码": "Giải thích đoạn mã sau bằng tiếng Việt:\n\n",
+    }
+    for key, prompt in instructions.items():
+        functions[key]["Prefix"] = prompt
+        functions[key]["Suffix"] = ""
+    return functions
 
 
 def handle_core_functionality(additional_fn, inputs, history, chatbot):

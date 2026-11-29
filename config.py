@@ -119,7 +119,7 @@ AVAIL_FONTS = [
 
 
 # 默认的系统提示词（system prompt）
-INIT_SYS_PROMPT = "Serve me as a writing and programming assistant."
+INIT_SYS_PROMPT = "Bạn là trợ lý học thuật MD Academic. Trả lời bằng tiếng Việt rõ ràng, bảo toàn thuật ngữ chuyên môn; phân biệt dữ kiện với suy luận và không bịa nguồn tham khảo."
 
 
 # 对话窗的高度 （仅在LAYOUT="TOP-DOWN"时生效）
@@ -143,7 +143,7 @@ TIMEOUT_SECONDS = 30
 
 
 # 网页的端口, -1代表随机端口
-WEB_PORT = -1
+WEB_PORT = 7860
 
 
 # 是否自动打开浏览器页面
