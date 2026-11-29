@@ -125,7 +125,7 @@ def translate_pdf(article_dict, llm_kwargs, chatbot, fp, generated_conclusion_fi
             heading = section['heading']
             if len(section_frags) > 1: heading += f' Part-{i+1}'
             inputs_array.append(
-                f"你需要翻译{heading}章节，内容如下: \n\n{fragment}"
+                f"Hãy dịch mục {heading} sang tiếng Việt, nội dung như sau: \n\n{fragment}"
             )
             inputs_show_user_array.append(
                 f"# {heading}\n\n{fragment}"
@@ -138,7 +138,7 @@ def translate_pdf(article_dict, llm_kwargs, chatbot, fp, generated_conclusion_fi
         chatbot=chatbot,
         history_array=[meta for _ in inputs_array],
         sys_prompt_array=[
-            "请你作为一个学术翻译，负责把学术论文准确翻译成中文。注意文章中的每一句话都要翻译。" + plugin_kwargs.get("additional_prompt", "") for _ in inputs_array],
+            "Bạn là dịch giả học thuật. Hãy dịch chính xác toàn bộ bài báo sang tiếng Việt; giữ nguyên số liệu, trích dẫn và thuật ngữ quan trọng." + plugin_kwargs.get("additional_prompt", "") for _ in inputs_array],
     )
     # -=-=-=-=-=-=-=-= 写出Markdown文件 -=-=-=-=-=-=-=-=
     produce_report_markdown(gpt_response_collection, meta, paper_meta_info, chatbot, fp, generated_conclusion_files)

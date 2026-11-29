@@ -28,7 +28,7 @@ def 解析PDF(file_name, llm_kwargs, plugin_kwargs, chatbot, history, system_pro
     final_results.append(paper_meta)
 
     ############################## <第 2 步，迭代地历遍整个文章，提取精炼信息> ##################################
-    i_say_show_user = f'首先你在英文语境下通读整篇论文。'; gpt_say = "[Local Message] 收到。"           # 用户提示
+    i_say_show_user = f'Trước hết, đọc toàn bộ bài báo để nắm nội dung.'; gpt_say = "[Thông báo] Đã nhận."           # 用户提示
     chatbot.append([i_say_show_user, gpt_say]); yield from update_ui(chatbot=chatbot, history=[])    # 更新UI
 
     iteration_results = []
@@ -43,16 +43,16 @@ def 解析PDF(file_name, llm_kwargs, plugin_kwargs, chatbot, history, system_pro
         gpt_say = yield from request_gpt_model_in_new_thread_with_ui_alive(i_say, i_say_show_user,  # i_say=真正给chatgpt的提问， i_say_show_user=给用户看的提问
                                                                            llm_kwargs, chatbot,
                                                                            history=["The main idea of the previous section is?", last_iteration_result], # 迭代上一次的结果
-                                                                           sys_prompt="Extract the main idea of this section, answer me with Chinese."  # 提示
+                                                                           sys_prompt="Extract the main idea of this section, answer in Vietnamese."  # 提示
                                                                         )
         iteration_results.append(gpt_say)
         last_iteration_result = gpt_say
 
     ############################## <第 3 步，整理history> ##################################
     final_results.extend(iteration_results)
-    final_results.append(f'接下来，你是一名专业的学术教授，利用以上信息，使用中文回答我的问题。')
+    final_results.append(f'Hãy sử dụng thông tin trên để trả lời câu hỏi của tôi bằng tiếng Việt; không bịa dữ kiện.')
     # 接下来两句话只显示在界面上，不起实际作用
-    i_say_show_user = f'接下来，你是一名专业的学术教授，利用以上信息，使用中文回答我的问题。'; gpt_say = "[Local Message] 收到。"
+    i_say_show_user = f'Hãy sử dụng thông tin trên để trả lời câu hỏi của tôi bằng tiếng Việt; không bịa dữ kiện.'; gpt_say = "[Thông báo] Đã nhận."
     chatbot.append([i_say_show_user, gpt_say])
 
     ############################## <第 4 步，设置一个token上限，防止回答时Token溢出> ##################################

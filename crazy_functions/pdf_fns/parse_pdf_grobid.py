@@ -9,16 +9,16 @@ def 解析PDF_基于GROBID(file_manifest, project_folder, llm_kwargs, plugin_kwa
     TOKEN_LIMIT_PER_FRAGMENT = 1024
     generated_conclusion_files = []
     generated_html_files = []
-    DST_LANG = "中文"
+    DST_LANG = "tiếng Việt"
     from crazy_functions.pdf_fns.report_gen_html import construct_html
     for index, fp in enumerate(file_manifest):
-        chatbot.append(["当前进度：", f"正在连接GROBID服务，请稍候: {grobid_url}\n如果等待时间过长，请修改config中的GROBID_URL，可修改成本地GROBID服务。"]); yield from update_ui(chatbot=chatbot, history=history) # 刷新界面
+        chatbot.append(["Tiến độ:", f"Đang kết nối dịch vụ GROBID, vui lòng chờ: {grobid_url}\nNếu phải chờ quá lâu, hãy kiểm tra GROBID_URL trong cấu hình."]); yield from update_ui(chatbot=chatbot, history=history) # 刷新界面
         article_dict = parse_pdf(fp, grobid_url)
         grobid_json_res = os.path.join(get_log_folder(), gen_time_str() + "grobid.json")
         with open(grobid_json_res, 'w+', encoding='utf8') as f:
             f.write(json.dumps(article_dict, indent=4, ensure_ascii=False))
         promote_file_to_downloadzone(grobid_json_res, chatbot=chatbot)
-        if article_dict is None: raise RuntimeError("解析PDF失败，请检查PDF是否损坏。")
+        if article_dict is None: raise RuntimeError("Không phân tích được PDF; hãy kiểm tra tệp.")
         yield from translate_pdf(article_dict, llm_kwargs, chatbot, fp, generated_conclusion_files, TOKEN_LIMIT_PER_FRAGMENT, DST_LANG, plugin_kwargs=plugin_kwargs)
-    chatbot.append(("给出输出文件清单", str(generated_conclusion_files + generated_html_files)))
+    chatbot.append(("Danh sách tệp kết quả", str(generated_conclusion_files + generated_html_files)))
     yield from update_ui(chatbot=chatbot, history=history) # 刷新界面

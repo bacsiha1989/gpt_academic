@@ -15,7 +15,7 @@ class WelcomeMessage {
             },
             {
                 title: "Mô hình đa phương thức",
-                content: "试试将截屏直接粘贴到输入框中，随后使用Mô hình đa phương thức提问。",
+                content: "Dán ảnh vào ô nhập rồi đặt câu hỏi với mô hình hỗ trợ hình ảnh.",
                 svg: "file=themes/svg/mm.svg",
                 url: "https://github.com/binary-husky/gpt_academic",
             },
@@ -33,7 +33,7 @@ class WelcomeMessage {
             },
             {
                 title: "Trợ lý điều phối tiện ích",
-                content: "点击右侧插件区的「Trợ lý điều phối tiện ích」插件，然后直接输入您的想法。",
+                content: "Chọn tiện ích điều phối và mô tả tác vụ bằng ngôn ngữ tự nhiên.",
                 svg: "file=themes/svg/vt.svg",
                 url: "https://github.com/binary-husky/gpt_academic",
             },
@@ -51,7 +51,7 @@ class WelcomeMessage {
             },
             {
                 title: "Trò chuyện bằng giọng nói",
-                content: "配置Trò chuyện bằng giọng nói功能，无须任何激活词，我将一直倾听。",
+                content: "Cấu hình tính năng trò chuyện bằng giọng nói theo thời gian thực.",
                 svg: "file=themes/svg/default.svg",
                 url: "https://github.com/binary-husky/gpt_academic/blob/master/docs/use_audio.md",
             },

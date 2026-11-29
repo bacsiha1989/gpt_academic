@@ -86,7 +86,7 @@ def 学术对话(txt: str, llm_kwargs: Dict, plugin_kwargs: Dict, chatbot: List,
             llm_kwargs=llm_kwargs,
             chatbot=chatbot,
             history=[],
-            sys_prompt=f"You are a helpful academic assistant. Response in Chinese by default unless specified language is required in the user's query."
+            sys_prompt=f"You are a helpful academic assistant. Respond in Vietnamese by default unless the user requests another language."
         )
 
         # 1. 获取文献列表

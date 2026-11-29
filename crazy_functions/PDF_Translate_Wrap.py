@@ -15,11 +15,11 @@ class PDF_Tran(GptAcademicPluginTemplate):
         """
         gui_definition = {
             "main_input":
-                ArgProperty(title="PDF文件路径", description="未指定路径，请上传文件后，再点击该插件", default_value="", type="string").model_dump_json(), # 主输入，自动从输入框同步
+                ArgProperty(title="Đường dẫn tệp PDF", description="Tải tệp PDF lên trước, sau đó chọn tiện ích.", default_value="", type="string").model_dump_json(), # 主输入，自动从输入框同步
             "additional_prompt":
-                ArgProperty(title="额外提示词", description="例如：对专有名词、翻译语气等方面的要求", default_value="", type="string").model_dump_json(), # 高级参数输入区，自动同步
+                ArgProperty(title="Yêu cầu bổ sung", description="Ví dụ: yêu cầu về thuật ngữ và văn phong dịch.", default_value="", type="string").model_dump_json(), # 高级参数输入区，自动同步
             "pdf_parse_method":
-                ArgProperty(title="PDF解析方法", options=["DOC2X", "GROBID", "Classic"], description="无", default_value="GROBID", type="dropdown").model_dump_json(),
+                ArgProperty(title="Phương pháp xử lý PDF", options=["DOC2X", "GROBID", "Classic"], description="Chọn phương pháp phù hợp", default_value="GROBID", type="dropdown").model_dump_json(),
         }
         return gui_definition
 
