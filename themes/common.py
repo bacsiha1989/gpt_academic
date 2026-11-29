@@ -16,7 +16,7 @@ def inject_mutex_button_code(js_content):
 
     replacement = ""
     for fn in fns.keys():
-        if fn == "常规对话": continue
+        if fn == "Trò chuyện thông thường": continue
         replacement += template.replace("{x}", fn).replace("{y}", fns[fn])
     js_content = js_content.replace("// REPLACE_EXTENDED_MULTIPLEX_FUNCTIONS_HERE", replacement)
     return js_content

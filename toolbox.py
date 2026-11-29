@@ -558,7 +558,7 @@ def on_file_uploaded(
     )
 
     txt, txt2 = target_path_base, ""
-    if "浮动输入区" in checkboxes:
+    if "Ô nhập nổi" in checkboxes:
         txt, txt2 = txt2, txt
 
     # 记录近期文件
@@ -632,8 +632,8 @@ def load_chat_cookies():
                 "自定义按钮"
                 + str(k + 1): {
                     "Title": r"",
-                    "Prefix": r"请在自定义菜单中定义提示词前缀.",
-                    "Suffix": r"请在自定义菜单中定义提示词后缀",
+                    "Prefix": r"请在Tùy chỉnh chức năng中定义提示词前缀.",
+                    "Suffix": r"请在Tùy chỉnh chức năng中定义提示词后缀",
                 }
             }
         )

@@ -1428,10 +1428,10 @@ function on_flex_button_click(key) {
         document.getElementById("old_callback_btn_for_plugin_exe").click();
     }
 }
-async function run_dropdown_shift(dropdown) {
+async function run_dropdown_shift(dropdown, displayName = dropdown) {
     let key = dropdown;
     push_data_to_gradio_component({
-        value: key,
+        value: displayName,
         variant: plugin_init_info_lib[key].color,
         info_str: plugin_init_info_lib[key].info,
         __type__: 'update'
@@ -1500,7 +1500,7 @@ async function click_real_submit_btn() {
     document.getElementById("elem_submit").click();
 }
 async function multiplex_function_begin(multiplex_sel) {
-    if (multiplex_sel === "常规对话") {
+    if (multiplex_sel === "Trò chuyện thông thường") {
         click_real_submit_btn();
         return;
     }
@@ -1510,10 +1510,10 @@ async function multiplex_function_begin(multiplex_sel) {
 }
 async function run_multiplex_shift(multiplex_sel) {
     let key = multiplex_sel;
-    if (multiplex_sel === "常规对话") {
-        key = "提交";
+    if (multiplex_sel === "Trò chuyện thông thường") {
+        key = "Gửi";
     } else {
-        key = "提交 (" + multiplex_sel + ")";
+        key = "Gửi (" + multiplex_sel + ")";
     }
     push_data_to_gradio_component({
         value: key,

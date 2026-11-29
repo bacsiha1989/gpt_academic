@@ -218,7 +218,7 @@ async function GptAcademicJavaScriptInit(dark, prompt, live2d, layout, tts) {
         // have cookie
         bool_value = getCookie("js_show_title")
         bool_value = bool_value == "True";
-        searchString = "主标题";
+        searchString = "Tiêu đề chính";
         tool_bar_group = "cbsc";
         const true_function = function () {
             document.querySelector('.prose.svelte-1ybaih5 h1').style.display = '';
@@ -247,7 +247,7 @@ async function GptAcademicJavaScriptInit(dark, prompt, live2d, layout, tts) {
         // have cookie
         bool_value = getCookie("js_show_subtitle")
         bool_value = bool_value == "True";
-        searchString = "副标题";
+        searchString = "Tiêu đề phụ";
         tool_bar_group = "cbsc";
         const true_function = function () {
             element = document.querySelector('.prose.svelte-1ybaih5 h2');
@@ -281,7 +281,7 @@ async function GptAcademicJavaScriptInit(dark, prompt, live2d, layout, tts) {
     if (getCookie("js_show_footer")) {
         // have cookie
         bool_value = getCookie("js_show_footer")
-        searchString = "显示logo";
+        searchString = "Hiện logo";
         tool_bar_group = "cbsc";
         bool_value = bool_value == "True";
         if (bool_value) {
@@ -306,7 +306,7 @@ async function GptAcademicJavaScriptInit(dark, prompt, live2d, layout, tts) {
         // have cookie
         bool_value = getCookie("js_clearbtn_show_cookie")
         bool_value = bool_value == "True";
-        searchString = "输入清除键";
+        searchString = "Nút xóa nội dung";
 
         if (bool_value) {
             // make btns appear
@@ -314,7 +314,7 @@ async function GptAcademicJavaScriptInit(dark, prompt, live2d, layout, tts) {
             let clearButton2 = document.getElementById("elem_clear2"); clearButton2.style.display = "block";
             // deal with checkboxes
             let arr_with_clear_btn = update_array(
-                await get_data_from_gradio_component("cbs"), "输入清除键", "add"
+                await get_data_from_gradio_component("cbs"), "Nút xóa nội dung", "add"
             )
             push_data_to_gradio_component(arr_with_clear_btn, "cbs", "no_conversion");
         } else {
@@ -323,7 +323,7 @@ async function GptAcademicJavaScriptInit(dark, prompt, live2d, layout, tts) {
             let clearButton2 = document.getElementById("elem_clear2"); clearButton2.style.display = "none";
             // deal with checkboxes
             let arr_without_clear_btn = update_array(
-                await get_data_from_gradio_component("cbs"), "输入清除键", "remove"
+                await get_data_from_gradio_component("cbs"), "Nút xóa nội dung", "remove"
             )
             push_data_to_gradio_component(arr_without_clear_btn, "cbs", "no_conversion");
         }
@@ -332,20 +332,20 @@ async function GptAcademicJavaScriptInit(dark, prompt, live2d, layout, tts) {
     // live2d 显示
     if (getCookie("js_live2d_show_cookie")) {
         // have cookie
-        searchString = "添加Live2D形象";
+        searchString = "Hiện nhân vật Live2D";
         bool_value = getCookie("js_live2d_show_cookie");
         bool_value = bool_value == "True";
         if (bool_value) {
             loadLive2D();
             let arr_with_live2d = update_array(
-                await get_data_from_gradio_component('cbsc'), "添加Live2D形象", "add"
+                await get_data_from_gradio_component('cbsc'), "Hiện nhân vật Live2D", "add"
             )
             push_data_to_gradio_component(arr_with_live2d, "cbsc", "no_conversion");
         } else {
             try {
                 $('.waifu').hide();
                 let arr_without_live2d = update_array(
-                    await get_data_from_gradio_component('cbsc'), "添加Live2D形象", "remove"
+                    await get_data_from_gradio_component('cbsc'), "Hiện nhân vật Live2D", "remove"
                 )
                 push_data_to_gradio_component(arr_without_live2d, "cbsc", "no_conversion");
             } catch (error) {
@@ -370,7 +370,7 @@ function apply_checkbox_change_for_group2(display_panel_arr) {
     setTimeout(() => {
         display_panel_arr = get_checkbox_selected_items("cbsc");
 
-        let searchString = "添加Live2D形象";
+        let searchString = "Hiện nhân vật Live2D";
         if (display_panel_arr.includes(searchString)) {
             setCookie("js_live2d_show_cookie", "True", 365);
             loadLive2D();
@@ -395,15 +395,15 @@ function apply_checkbox_change_for_group2(display_panel_arr) {
             }
         }
 
-        // 主标题
+        // Tiêu đề chính
         const mainTitle = document.querySelector('.prose.svelte-1ybaih5 h1');
-        handleDisplay("主标题", "js_show_title", mainTitle, null, null);
+        handleDisplay("Tiêu đề chính", "js_show_title", mainTitle, null, null);
 
-        // 副标题
+        // Tiêu đề phụ
         const subTitle = document.querySelector('.prose.svelte-1ybaih5 h2');
-        handleDisplay("副标题", "js_show_subtitle", subTitle, null, null);
+        handleDisplay("Tiêu đề phụ", "js_show_subtitle", subTitle, null, null);
 
-        // 显示logo
-        handleDisplay("显示logo", "js_show_footer", null, () => footer_show_hide(true), () => footer_show_hide(false));
+        // Hiện logo
+        handleDisplay("Hiện logo", "js_show_footer", null, () => footer_show_hide(true), () => footer_show_hide(false));
     }, 50);
 }

@@ -22,9 +22,9 @@ def encode_plugin_info(k, plugin)->str:
     plugin_.pop("Button", None)
     plugin_["Info"] = plugin.get("Info", k)
     if plugin.get("AdvancedArgs", False):
-        plugin_["Label"] = f"插件[{k}]的高级参数说明：" + plugin.get("ArgsReminder", f"没有提供高级参数功能说明")
+        plugin_["Label"] = "Tham số nâng cao cho tiện ích."
     else:
-        plugin_["Label"] = f"插件[{k}]不需要高级参数。"
+        plugin_["Label"] = "Tiện ích này không cần tham số nâng cao."
     return to_cookie_str(plugin_)
 
 def main():
@@ -71,12 +71,10 @@ def main():
     from crazy_functional import get_crazy_functions, get_multiplex_button_functions
     DEFAULT_FN_GROUPS = get_conf('DEFAULT_FN_GROUPS')
     plugins = get_crazy_functions()
-    vi_plugin_names = {
-        "虚空终端": "Điều phối tiện ích", "解析整个Python项目": "Phân tích dự án Python",
-        "Arxiv论文翻译": "Dịch bài báo arXiv", "翻译README或MD": "Dịch README hoặc Markdown",
-        "保存当前的对话": "Lưu cuộc trò chuyện", "查互联网后回答": "Tìm trên mạng và trả lời",
-        "PDF论文翻译": "Dịch bài báo PDF", "询问多个GPT模型": "Hỏi nhiều mô hình AI",
-    }
+    from vi_ui import PLUGIN_NAMES as vi_plugin_names, GROUP_NAMES
+    import json
+    reverse_plugin_names = {label: key for key, label in vi_plugin_names.items()}
+    reverse_groups = {label: key for key, label in GROUP_NAMES.items()}
 
     all_plugin_groups = list(set([g for _, plugin in plugins.items() for g in plugin['Group'].split('|')]))
     match_group = lambda tags, groups: any([g in groups for g in tags.split('|')])
@@ -121,7 +119,7 @@ def main():
                     with gr.Row(elem_id="gpt-submit-row"):
                         multiplex_submit_btn = gr.Button("Gửi", elem_id="elem_submit_visible", variant="primary")
                         multiplex_sel = gr.Dropdown(
-                            choices=get_multiplex_button_functions().keys(), value="常规对话",
+                            choices=get_multiplex_button_functions().keys(), value="Trò chuyện thông thường",
                             interactive=True, label='', show_label=False,
                             elem_classes='normal_mut_select', elem_id="gpt-submit-dropdown").style(container=False)
                         submit_btn = gr.Button("Gửi", elem_id="elem_submit", variant="primary", visible=False)
@@ -138,7 +136,7 @@ def main():
                 with gr.Accordion("Chức năng cơ bản", open=True, elem_id="basic-panel") as area_basic_fn:
                     with gr.Row():
                         for k in range(NUM_CUSTOM_BASIC_BTN):
-                            customize_btn = gr.Button("自定义按钮" + str(k+1), visible=False, variant="secondary", info_str=f'基础功能区: 自定义按钮')
+                            customize_btn = gr.Button("自定义按钮" + str(k+1), visible=False, variant="secondary", info_str=f'Chức năng cơ bản: 自定义按钮')
                             customize_btn.style(size="sm")
                             customize_btns.update({"自定义按钮" + str(k+1): customize_btn})
                         for k in functional:
@@ -151,7 +149,7 @@ def main():
                     with gr.Row():
                         gr.Markdown("<small>Tiện ích sử dụng nội dung hoặc đường dẫn trong ô nhập. Khi tải tệp lên, đường dẫn được cập nhật tự động.</small>")
                     with gr.Row(elem_id="input-plugin-group"):
-                        plugin_group_sel = gr.Dropdown(choices=all_plugin_groups, label='', show_label=False, value=DEFAULT_FN_GROUPS,
+                        plugin_group_sel = gr.Dropdown(choices=[GROUP_NAMES.get(g, g) for g in all_plugin_groups], label='', show_label=False, value=[GROUP_NAMES.get(g, g) for g in DEFAULT_FN_GROUPS],
                                                       multiselect=True, interactive=True, elem_classes='normal_mut_select').style(container=False)
                     with gr.Row():
                         for index, (k, plugin) in enumerate(plugins.items()):
@@ -161,7 +159,7 @@ def main():
                             info = plugins[k].get("Info", k)
                             btn_elem_id = f"plugin_btn_{index}"
                             plugin['Button'] = plugins[k]['Button'] = gr.Button(vi_plugin_names.get(k, k), variant=variant,
-                                visible=visible, info_str=f'函数插件区: {info}', elem_id=btn_elem_id).style(size="sm")
+                                visible=visible, info_str=f'Tiện ích: {vi_plugin_names.get(k, k)}', elem_id=btn_elem_id).style(size="sm")
                             plugin['ButtonElemId'] = btn_elem_id
                     with gr.Row():
                         with gr.Accordion("Thêm tiện ích", open=True):
@@ -171,12 +169,12 @@ def main():
                                 if not plugin.get("AsButton", True): dropdown_fn_list.append(k)     # 排除已经是按钮的插件
                                 elif plugin.get('AdvancedArgs', False): dropdown_fn_list.append(k)  # 对于需要高级参数的插件，亦在下拉菜单中显示
                             with gr.Row():
-                                dropdown = gr.Dropdown(dropdown_fn_list, value=r"点击这里输入「关键词」搜索插件", label="", show_label=False).style(container=False)
+                                dropdown = gr.Dropdown([vi_plugin_names.get(k, k) for k in dropdown_fn_list], value=None, label="", show_label=False).style(container=False)
                             with gr.Row():
                                 plugin_advanced_arg = gr.Textbox(show_label=True, label="Tham số nâng cao", visible=False, elem_id="advance_arg_input_legacy",
                                                                  placeholder="Nhập tham số nâng cao cho tiện ích").style(container=False)
                             with gr.Row():
-                                switchy_bt = gr.Button(r"请先从插件列表中选择", variant="secondary", elem_id="elem_switchy_bt").style(size="sm")
+                                switchy_bt = gr.Button("Chọn tiện ích từ danh sách", variant="secondary", elem_id="elem_switchy_bt").style(size="sm")
                     with gr.Row():
                         with gr.Accordion("Tải tệp lên", open=False) as area_file_up:
                             file_upload = gr.Files(label="Chọn tệp (có thể dùng ZIP hoặc TAR)", file_count="multiple", elem_id="elem_upload")
@@ -203,10 +201,10 @@ def main():
         # 功能区显示开关与功能区的互动
         def fn_area_visibility(a):
             ret = {}
-            ret.update({area_input_primary: gr.update(visible=("浮动输入区" not in a))})
-            ret.update({area_input_secondary: gr.update(visible=("浮动输入区" in a))})
-            ret.update({plugin_advanced_arg: gr.update(visible=("插件参数区" in a))})
-            if "浮动输入区" in a: ret.update({txt: gr.update(value="")})
+            ret.update({area_input_primary: gr.update(visible=("Ô nhập nổi" not in a))})
+            ret.update({area_input_secondary: gr.update(visible=("Ô nhập nổi" in a))})
+            ret.update({plugin_advanced_arg: gr.update(visible=("Tham số tiện ích" in a))})
+            if "Ô nhập nổi" in a: ret.update({txt: gr.update(value="")})
             return ret
         checkboxes.select(fn_area_visibility, [checkboxes], [area_basic_fn, area_crazy_fn, area_input_primary, area_input_secondary, txt, txt2, plugin_advanced_arg] )
         checkboxes.select(None, [checkboxes], None, _js=js_code_show_or_hide)
@@ -214,7 +212,7 @@ def main():
         # 功能区显示开关与功能区的互动
         def fn_area_visibility_2(a):
             ret = {}
-            ret.update({area_customize: gr.update(visible=("自定义菜单" in a))})
+            ret.update({area_customize: gr.update(visible=("Tùy chỉnh chức năng" in a))})
             return ret
         checkboxes_2.select(fn_area_visibility_2, [checkboxes_2], [area_customize] )
         checkboxes_2.select(None, [checkboxes_2], None, _js="""apply_checkbox_change_for_group2""")
@@ -239,7 +237,7 @@ def main():
         clearBtn2.click(None, None, [txt, txt2], _js=js_code_clear)
         if AUTO_CLEAR_TXT:
             submit_btn.click(None, None, [txt, txt2], _js=js_code_clear)
-        # 基础功能区的回调函数注册
+        # Chức năng cơ bản的回调函数注册
         for k in functional:
             if ("Visible" in functional[k]) and (not functional[k]["Visible"]): continue
             click_handle = functional[k]["Button"].click(fn=ArgsGeneralWrapper(predict), inputs=[*input_combo, gr.State(True), gr.State(k)], outputs=output_combo)
@@ -264,7 +262,7 @@ def main():
                 click_handle = plugins[k]["Button"].click(None, inputs=[], outputs=None, _js=f"""()=>run_advanced_plugin_launch_code("{k}")""")
 
         # 函数插件-下拉菜单与随变按钮的互动（新版-更流畅）
-        dropdown.select(None, [dropdown], None, _js=f"""(dropdown)=>run_dropdown_shift(dropdown)""")
+        dropdown.select(None, [dropdown], None, _js=f"""(dropdown)=>run_dropdown_shift(({json.dumps(reverse_plugin_names, ensure_ascii=False)})[dropdown] || dropdown, dropdown)""")
 
         # 模型切换时的回调
         def on_md_dropdown_changed(k):
@@ -282,15 +280,16 @@ def main():
         theme_handle = theme_dropdown.select(on_theme_dropdown_changed, [theme_dropdown, secret_css], [secret_css]) # , _js="""change_theme_prepare""")
         theme_handle.then(None, [theme_dropdown, secret_css], None, _js="""change_theme""")
 
-        switchy_bt.click(None, [switchy_bt], None, _js="(switchy_bt)=>on_flex_button_click(switchy_bt)")
+        switchy_bt.click(None, [switchy_bt], None, _js=f"(value)=>on_flex_button_click(({json.dumps(reverse_plugin_names, ensure_ascii=False)})[value] || value)")
         # 随变按钮的回调函数注册
         def route(request: gr.Request, k, *args, **kwargs):
-            if k not in [r"点击这里搜索插件列表", r"请先从插件列表中选择"]:
+            k = reverse_plugin_names.get(k, k)
+            if k in plugins:
                 if plugins[k].get("Class", None) is None:
                     assert plugins[k].get("Function", None) is not None
                     yield from ArgsGeneralWrapper(plugins[k]["Function"])(request, *args, **kwargs)
         # 旧插件的高级参数区确认按钮（隐藏）
-        old_plugin_callback = gr.Button(r"未选定任何插件", variant="secondary", visible=False, elem_id="old_callback_btn_for_plugin_exe")
+        old_plugin_callback = gr.Button("Chưa chọn tiện ích", variant="secondary", visible=False, elem_id="old_callback_btn_for_plugin_exe")
         click_handle_ng = old_plugin_callback.click(route, [switchy_bt, *input_combo], output_combo)
         click_handle_ng.then(on_report_generated, [cookies, file_upload, chatbot], [cookies, file_upload, chatbot]).then(None, [switchy_bt], None, _js=r"(fn)=>on_plugin_exe_complete(fn)")
         cancel_handles.append(click_handle_ng)
@@ -307,6 +306,7 @@ def main():
         stopBtn2.click(fn=None, inputs=None, outputs=None, cancels=cancel_handles)
         plugins_as_btn = {name:plugin for name, plugin in plugins.items() if plugin.get('Button', None)}
         def on_group_change(group_list):
+            group_list = [reverse_groups.get(group, group) for group in (group_list or [])]
             btn_list = []
             fns_list = []
             if not group_list: # 处理特殊情况：没有选择任何插件组
@@ -314,8 +314,8 @@ def main():
             for k, plugin in plugins.items():
                 if plugin.get("AsButton", True):
                     btn_list.append(plugin['Button'].update(visible=match_group(plugin['Group'], group_list))) # 刷新按钮
-                    if plugin.get('AdvancedArgs', False): dropdown_fn_list.append(k) # 对于需要高级参数的插件，亦在下拉菜单中显示
-                elif match_group(plugin['Group'], group_list): fns_list.append(k) # 刷新下拉列表
+                    if plugin.get('AdvancedArgs', False): fns_list.append(vi_plugin_names.get(k, k)) if match_group(plugin['Group'], group_list) else None
+                elif match_group(plugin['Group'], group_list): fns_list.append(vi_plugin_names.get(k, k)) # 刷新下拉列表
             return [*btn_list, gr.Dropdown.update(choices=fns_list)]
         plugin_group_sel.select(fn=on_group_change, inputs=[plugin_group_sel], outputs=[*[plugin['Button'] for name, plugin in plugins_as_btn.items()], dropdown])
 

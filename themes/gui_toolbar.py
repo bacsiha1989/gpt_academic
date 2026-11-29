@@ -25,10 +25,10 @@ def define_gui_toolbar(AVAIL_LLM_MODELS, LLM_MODEL, INIT_SYS_PROMPT, THEME, AVAI
                 theme_dropdown = gr.Dropdown(AVAIL_THEMES, value=THEME, label="Chủ đề").style(container=False)
                 fontfamily_dropdown = gr.Dropdown(AVAIL_FONTS, value=get_conf("FONT"), elem_id="elem_fontfamily", label="Phông chữ").style(container=False)
                 fontsize_slider = gr.Slider(minimum=5, maximum=25, value=15, step=1, interactive=True, label="Cỡ chữ (mặc định 15)", elem_id="elem_fontsize")
-                checkboxes = gr.CheckboxGroup(["基础功能区", "函数插件区", "浮动输入区", "输入清除键", "插件参数区"], value=["基础功能区", "函数插件区"], label="Hiện hoặc ẩn khu vực", elem_id='cbs').style(container=False)
-                opt = ["自定义菜单", "主标题", "副标题", "显示logo"]
-                value=["主标题", "副标题", "显示logo"]
-                if ADD_WAIFU: opt += ["添加Live2D形象"]; value += ["添加Live2D形象"]
+                checkboxes = gr.CheckboxGroup(["Chức năng cơ bản", "Tiện ích học thuật", "Ô nhập nổi", "Nút xóa nội dung", "Tham số tiện ích"], value=["Chức năng cơ bản", "Tiện ích học thuật"], label="Hiện hoặc ẩn khu vực", elem_id='cbs').style(container=False)
+                opt = ["Tùy chỉnh chức năng", "Tiêu đề chính", "Tiêu đề phụ", "Hiện logo"]
+                value=["Tiêu đề chính", "Tiêu đề phụ", "Hiện logo"]
+                if ADD_WAIFU: opt += ["Hiện nhân vật Live2D"]; value += ["Hiện nhân vật Live2D"]
                 checkboxes_2 = gr.CheckboxGroup(opt, value=value, label="Tùy chỉnh giao diện", elem_id='cbsc').style(container=False)
                 dark_mode_btn = gr.Button("Chuyển sáng / tối ☀", variant="secondary").style(size="sm")
                 dark_mode_btn.click(None, None, None, _js=js_code_for_toggle_darkmode)

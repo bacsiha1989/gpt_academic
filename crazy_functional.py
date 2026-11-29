@@ -768,18 +768,18 @@ def get_multiplex_button_functions():
     """多路复用主提交按钮的功能映射
     """
     return {
-        "常规对话":
+        "Trò chuyện thông thường":
             "",
 
-        "查互联网后回答":
+        "Tìm trên mạng":
             "查互联网后回答",
 
-        "多模型对话":
+        "Hỏi nhiều mô hình":
             "询问多个GPT模型", # 映射到上面的 `询问多个GPT模型` 插件
 
-        "智能召回 RAG":
+        "Truy xuất RAG":
             "Rag智能召回", # 映射到上面的 `Rag智能召回` 插件
 
-        "多媒体查询":
+        "Hỏi về đa phương tiện":
             "多媒体智能体", # 映射到上面的 `多媒体智能体` 插件
     }

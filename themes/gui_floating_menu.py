@@ -7,7 +7,7 @@ def define_gui_floating_menu(customize_btns, functional, predefined_btns, cookie
                 row.style(equal_height=True)
                 with gr.Column(scale=10):
                     txt2 = gr.Textbox(show_label=False, placeholder="Nhập câu hỏi hoặc nội dung cần xử lý…",
-                                    elem_id='user_input_float', lines=8, label="输入区2").style(container=False)
+                                    elem_id='user_input_float', lines=8, label="Ô nhập phụ").style(container=False)
                     txt2.submit(None, None, None, _js="""click_real_submit_btn""")
                 with gr.Column(scale=1, min_width=40):
                     submitBtn2 = gr.Button("Gửi", variant="primary"); submitBtn2.style(size="sm")
